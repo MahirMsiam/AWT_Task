@@ -3,10 +3,10 @@ import { initialCourses, MAX_SEATS } from "../data";
 
 export default function CoursesPage() {
   return (
-    <div className="space-y-4">
-      <h1 className="text-3xl font-bold">Offered Courses</h1>
-      <table className="w-full border-collapse bg-white text-left">
-        <thead className="bg-blue-100">
+    <div>
+      <h1 className="text-2xl font-bold">Offered Courses</h1>
+      <table className="mt-2 border">
+        <thead>
           <tr>
             <th className="border p-2">Code</th>
             <th className="border p-2">Name</th>
@@ -20,10 +20,7 @@ export default function CoursesPage() {
           {initialCourses.map((c) => (
             <tr key={c.code}>
               <td className="border p-2">
-                <Link
-                  href={`/registration/courses/${c.code.replace(" ", "-")}`}
-                  className="text-blue-700 underline"
-                >
+                <Link href={`/registration/courses/${c.code.replace(" ", "-")}`} className="text-blue-600 underline">
                   {c.code}
                 </Link>
               </td>
@@ -33,9 +30,9 @@ export default function CoursesPage() {
               <td className="border p-2">{c.enrolled} / {MAX_SEATS}</td>
               <td className="border p-2">
                 {c.enrolled >= MAX_SEATS ? (
-                  <span className="font-bold text-red-600">FULL</span>
+                  <span className="text-red-600">FULL</span>
                 ) : (
-                  <span className="text-green-700">{MAX_SEATS - c.enrolled} seats left</span>
+                  `${MAX_SEATS - c.enrolled} seats left`
                 )}
               </td>
             </tr>

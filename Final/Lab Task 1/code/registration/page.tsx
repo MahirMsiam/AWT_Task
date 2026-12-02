@@ -1,38 +1,22 @@
 import Link from "next/link";
-import { student, MAX_CREDITS, MAX_SEATS } from "./data";
-
-const rules = [
-  "No duplicate: the course is not already registered.",
-  "Prerequisite: every prerequisite must be in your completed courses.",
-  `Seat limit: the course must have fewer than ${MAX_SEATS} students.`,
-  `Credit limit: registered credits + course credits must be ${MAX_CREDITS} or less.`,
-];
+import { student } from "./data";
 
 export default function HomePage() {
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Welcome, {student.name}</h1>
+    <div>
+      <h1 className="text-2xl font-bold">Welcome, {student.name}</h1>
+      <p>ID: {student.id}</p>
+      <p>Completed courses: {student.completed.join(", ")}</p>
 
-      <section className="rounded border bg-white p-4">
-        <h2 className="mb-2 text-xl font-semibold">Student Info</h2>
-        <p><strong>Name:</strong> {student.name}</p>
-        <p><strong>ID:</strong> {student.id}</p>
-        <p><strong>Completed courses:</strong> {student.completed.join(", ")}</p>
-      </section>
+      <h2 className="mt-4 text-xl font-bold">Registration Rules</h2>
+      <ol className="list-decimal pl-6">
+        <li>No duplicate: you cannot take the same course twice.</li>
+        <li>Prerequisite: you must have completed the prerequisite.</li>
+        <li>Seat limit: the course must have fewer than 40 students.</li>
+        <li>Credit limit: total credits cannot be more than 17.</li>
+      </ol>
 
-      <section className="rounded border bg-white p-4">
-        <h2 className="mb-2 text-xl font-semibold">Registration Rules</h2>
-        <ol className="list-decimal space-y-1 pl-6">
-          {rules.map((rule) => (
-            <li key={rule}>{rule}</li>
-          ))}
-        </ol>
-      </section>
-
-      <Link
-        href="/registration/register"
-        className="inline-block rounded bg-blue-700 px-5 py-2 font-semibold text-white hover:bg-blue-800"
-      >
+      <Link href="/registration/register" className="mt-4 inline-block border px-3 py-1">
         Start Registration
       </Link>
     </div>
