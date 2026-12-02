@@ -130,7 +130,7 @@ export default function RegisterPage() {
 
       <RegisteredList registered={registered} totalCredits={totalCredits} onDrop={handleDrop} />
 
-      <table className="mt-4 border">
+      <table className="mt-4 border bg-yellow-50">
         <thead>
           <tr>
             <th className="border p-2">Code</th>

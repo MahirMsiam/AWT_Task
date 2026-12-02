@@ -5,7 +5,7 @@ export default function CoursesPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold">Offered Courses</h1>
-      <table className="mt-2 border">
+      <table className="mt-2 border bg-yellow-50">
         <thead>
           <tr>
             <th className="border p-2">Code</th>
