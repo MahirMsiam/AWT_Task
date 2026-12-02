@@ -2,6 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { initialCourses, student, MAX_SEATS } from "../../data";
 
+// Page reads params at request time, so let it render on each request
+export const instant = false;
+
 export default async function CourseDetailPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
   const course = initialCourses.find((c) => c.code.replace(" ", "-") === code);
